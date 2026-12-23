@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco Tactical Wild — Beneficios, Agenda Base Camp y Credencial Digital</title>
+  <link rel="stylesheet" href="css/beneficios.css" />
+  <style>
+    /* Opción 05 — Paleta Tono Piedra (Eco Tactical Wild) */
+    :root {
+      --bg: #ebe7df;
+      --surface: #f5f2ec;
+      --surface-alt: #e2dcd0;
+      --border: #c9c1b2;
+      --border-strong: #9f9686;
+      --text: #1c1f1c;
+      --muted: #4b524a;
+      --accent: #2f5238;
+      --accent-hover: #233f2a;
+      --accent-dark: #f5f2ec;
+      --accent-soft: rgba(47, 82, 56, 0.12);
+      --amber: #8a5a00;
+      --amber-soft: rgba(138, 90, 0, 0.12);
+      --danger: #a63232;
+      --radius: 12px;
+      --shadow-soft: 0 8px 24px rgba(28, 31, 28, 0.08);
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, #f7f4ee 0%, var(--bg) 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .tw-container {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+
+    /* Cabecera fija segura para móvil (no se corta) */
+    .tw-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: rgba(235, 231, 223, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tw-nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      min-height: 64px;
+      padding-block: 0.55rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .tw-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tw-brand-tag {
+      background: var(--accent);
+      color: var(--accent-dark);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tw-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem 1.1rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .tw-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .tw-nav a:hover,
+    .tw-nav a:focus-visible {
+      color: var(--accent);
+    }
+
+    .tw-status-pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Hero + Imagen de portada */
+    .tw-hero {
+      padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .tw-hero-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .tw-hero-media {
+      width: 100%;
+      max-width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tw-hero-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+
+    .tw-kicker {
+      margin: 0 0 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .tw-hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.9rem, 4vw, 2.95rem);
+      line-height: 1.12;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .tw-lead {
+      max-width: 65ch;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 1.35rem;
+    }
+
+    .tw-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Secciones */
+    .tw-section {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .tw-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .tw-section-head h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      color: var(--text);
+    }
+
+    /* Métricas */
+    .tw-summary-metrics {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .tw-metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tw-metric strong {
+      color: var(--text);
+      font-family: var(--mono);
+    }
+
+    /* Filtros */
+    .tw-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tw-filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .tw-filter-group label {
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tw-filter-group input,
+    .tw-filter-group select {
+      width: 100%;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font: inherit;
+    }
+
+    .tw-filter-group input:focus,
+    .tw-filter-group select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Tarjetas */
+    .tw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .tw-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tw-card.is-locked {
+      background: #eeeae1;
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+
+    .tw-brand-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .tw-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tw-badge-unlocked {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .tw-badge-locked {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+    }
+
+    .tw-discount {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .tw-card h3 { margin: 0; color: var(--text); }
+    .tw-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .tw-card-rule {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    /* Botones */
+    .tw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 0.65rem 1.15rem;
+      min-height: 44px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tw-btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .tw-btn-primary:hover { background: var(--accent-hover); }
+
+    .tw-btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .tw-btn-secondary:hover { background: #d8d0c2; }
+
+    /* Agenda */
+    .tw-agenda-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .tw-agenda-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tw-agenda-time {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tw-agenda-info h3 { margin: 0 0 0.2rem; color: var(--text); }
+    .tw-agenda-info p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Credencial Digital (alto contraste táctico sobre fondo piedra) */
+    .tw-credential-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .tw-credential-card {
+      background: linear-gradient(145deg, #2b302a 0%, #1d211c 100%);
+      color: #f5f2ec;
+      border: 1px solid #485446;
+      border-radius: 16px;
+      padding: 1.45rem;
+      box-shadow: 0 14px 32px rgba(28, 31, 28, 0.22);
+    }
+
+    .tw-cred-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #d6d0c4;
+      flex-wrap: wrap;
+    }
+
+    .tw-credential-card .tw-badge-unlocked {
+      background: rgba(214, 208, 196, 0.16);
+      color: #f5f2ec;
+      border-color: #c6d9b8;
+    }
+
+    .tw-cred-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .tw-cred-label {
+      margin: 0 0 0.2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #b9b2a4;
+    }
+
+    .tw-cred-value {
+      margin: 0;
+      font-weight: 700;
+      color: #f5f2ec;
+      word-break: break-word;
+    }
+
+    .tw-cred-code {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #c6d9b8;
+      letter-spacing: 0.06em;
+      word-break: break-word;
+    }
+
+    .tw-cred-footer {
+      margin-top: 1.35rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #485446;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #d6d0c4;
+      flex-wrap: wrap;
+    }
+
+    .tw-cred-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tw-cred-form h3 { margin: 0; color: var(--text); }
+
+    .tw-cred-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tw-feedback {
+      margin: 0;
+      min-height: 1.2em;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .tw-footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Ajustes responsivos para móvil */
+    @media (max-width: 800px) {
+      .tw-nav-wrap {
+        gap: 0.5rem 0.75rem;
+      }
+
+      .tw-nav {
+        width: 100%;
+        order: 3;
+        justify-content: flex-start;
+        gap: 0.5rem 0.9rem;
+      }
+
+      .tw-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .tw-hero-content,
+      .tw-hero-actions {
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tw-agenda-item,
+      .tw-credential-layout,
+      .tw-cred-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tw-hero-actions .tw-btn,
+      .tw-cred-actions .tw-btn {
+        flex: 1 1 auto;
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="tw-header">
+    <div class="tw-container tw-nav-wrap">
+      <a class="tw-brand" href="#inicio">
+        <span class="tw-brand-tag">ECO</span>
+        <span class="tw-brand-name">TacticalWild</span>
+      </a>
+      <nav class="tw-nav" aria-label="Navegación principal">
+        <a href="#mision">Misión</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#agenda-basecamp">Agenda Base Camp</a>
+        <a href="#credencial">Credencial Digital</a>
+      </nav>
+      <div class="tw-status-pill" id="walletStatusBadge">
+        0 beneficios activos
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="tw-main">
+    <section class="tw-hero tw-container">
+      <div class="tw-hero-content">
+        <p class="tw-kicker">PROMOCIÓN ALFA // SANTIAGO, CHILE</p>
+        <h1>Beneficios de Campo, Agenda Base Camp y Credencial Digital</h1>
+        <p class="tw-lead">
+          Completa el check-in y las estaciones en terreno para desbloquear descuentos de marcas aliadas,
+          reservar bloques en Base Camp y emitir tu credencial única de participante.
+        </p>
+        <div class="tw-hero-actions">
+          <a class="tw-btn tw-btn-primary" href="#beneficios">Explorar beneficios</a>
+          <a class="tw-btn tw-btn-secondary" href="#credencial">Ver mi credencial</a>
+        </div>
+      </div>
+      <div class="tw-hero-media">
+        <img src="img/portada.jpg" alt="Eco Tactical Wild — Operación en terreno" />
+      </div>
+    </section>
+
+    <section id="mision" class="tw-section tw-container" aria-labelledby="mision-title">
+      <div class="tw-section-head">
+        <div>
+          <p class="tw-kicker">PRESENTACIÓN Y MISIÓN // PROMLANDCHILE S.P.A.</p>
+          <h2 id="mision-title">Quiénes Somos y Nuestra Misión</h2>
+        </div>
+      </div>
+      <p class="tw-lead">
+        <strong>Eco Tactical Wild</strong>, impulsado por <strong>Promlandchile S.P.A.</strong> en Santiago y la Región Metropolitana,
+        desarrolla activaciones en terreno (BTL/OOH), experiencias urbanas por cohortes y desafíos corporativos
+        mediante dinámicas presenciales en ruta y activación directa con los participantes.
+      </p>
+      <p>
+        Nuestra misión es conectar a las personas con el movimiento, la naturaleza urbana y el trabajo en equipo
+        a través de formatos seguros, guiados y trazables —como la <em>Misión Nocturna Urbana</em>, la
+        <em>Operación Fin de Semana por Cohortes</em> y el <em>Desafío Corporativo / Teambuilding Express</em>—
+        creando al mismo tiempo valor real para marcas aliadas mediante prueba de producto en condiciones reales,
+        pases de misión y registro audiovisual por cohorte.
+      </p>
+    </section>
+
+    <section id="beneficios" class="tw-section tw-container" aria-labelledby="beneficios-title">
+      <div class="tw-section-head">
+        <div>
+          <p class="tw-kicker">RED DE ALIANZAS // CANJE &amp; DESBLOQUEO</p>
+          <h2 id="beneficios-title">Beneficios y Marcas Aliadas</h2>
+        </div>
+        <div class="tw-summary-metrics">
+          <span class="tw-metric"><strong id="metricTotal">0</strong> ofertas</span>
+          <span class="tw-metric"><strong id="metricUnlocked">0</strong> desbloqueadas</span>
+          <span class="tw-metric"><strong id="metricSaved">0</strong> en billetera</span>
+        </div>
+      </div>
+
+      <div class="tw-filters" role="region" aria-label="Filtros de beneficios">
+        <div class="tw-filter-group">
+          <label for="searchBeneficio">Buscar</label>
+          <input type="search" id="searchBeneficio" placeholder="Marca, equipo o categoría..." />
+        </div>
+        <div class="tw-filter-group">
+          <label for="filterCategoria">Categoría</label>
+          <select id="filterCategoria">
+            <option value="todas">Todas</option>
+          </select>
+        </div>
+        <div class="tw-filter-group">
+          <label for="filterEstado">Estado</label>
+          <select id="filterEstado">
+            <option value="todos">Todos</option>
+            <option value="desbloqueado">Desbloqueados</option>
+            <option value="bloqueado">Bloqueados</option>
+            <option value="billetera">En billetera</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="beneficiosGrid" class="tw-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="agenda-basecamp" class="tw-section tw-container" aria-labelledby="agenda-title">
+      <div class="tw-section-head">
+        <div>
+          <p class="tw-kicker">BASE CAMP // OPERACIÓN SIN PERNOCTACIÓN</p>
+          <h2 id="agenda-title">Agenda Base Camp</h2>
+        </div>
+        <button type="button" class="tw-btn tw-btn-secondary" id="btnSimulateEval">
+          Simular evaluación completada
+        </button>
+      </div>
+
+      <div id="agendaList" class="tw-agenda-list"></div>
+    </section>
+
+    <section id="credencial" class="tw-section tw-container" aria-labelledby="credencial-title">
+      <div class="tw-section-head">
+        <div>
+          <p class="tw-kicker">TRAZABILIDAD POR COHORTE</p>
+          <h2 id="credencial-title">Credencial Digital</h2>
+        </div>
+      </div>
+
+      <div class="tw-credential-layout">
+        <div class="tw-credential-card" id="credentialCard">
+          <div class="tw-cred-top">
+            <span class="tw-cred-org">PROMILANDCHILE // ECO TACTICAL WILD</span>
+            <span class="tw-badge tw-badge-unlocked" id="credTierBadge">NIVEL BASE</span>
+          </div>
+          <div class="tw-cred-body">
+            <div>
+              <p class="tw-cred-label">OPERADOR</p>
+              <p class="tw-cred-value" id="credNombre">Participante Invitado</p>
+            </div>
+            <div>
+              <p class="tw-cred-label">COHORTE</p>
+              <p class="tw-cred-value" id="credCohorte">Promoción Alfa</p>
+            </div>
+            <div>
+              <p class="tw-cred-label">CÓDIGO ÚNICO</p>
+              <p class="tw-cred-code" id="credCodigo">ETW-ALFA-0000</p>
+            </div>
+            <div>
+              <p class="tw-cred-label">PROGRESO</p>
+              <p class="tw-cred-value" id="credProgreso">0 check-ins · 0 beneficios</p>
+            </div>
+          </div>
+          <div class="tw-cred-footer">
+            <span id="credTimestamp">Actualizado: --</span>
+            <span>https://tacticalwild.com/</span>
+          </div>
+        </div>
+
+        <form class="tw-cred-form" id="credentialForm">
+          <h3>Actualizar datos de participante</h3>
+          <div class="tw-filter-group">
+            <label for="inputNombre">Nombre completo</label>
+            <input type="text" id="inputNombre" placeholder="Ej: Patricio Garcés" required />
+          </div>
+          <div class="tw-filter-group">
+            <label for="inputCohorte">Cohorte / Promoción</label>
+            <select id="inputCohorte">
+              <option value="Promoción Alfa">Promoción Alfa</option>
+              <option value="Promoción Bravo">Promoción Bravo</option>
+              <option value="Misión Nocturna Urbana">Misión Nocturna Urbana</option>
+              <option value="Desafío Corporativo">Desafío Corporativo</option>
+            </select>
+          </div>
+          <div class="tw-cred-actions">
+            <button type="submit" class="tw-btn tw-btn-primary">Guardar y regenerar código</button>
+            <button type="button" class="tw-btn tw-btn-secondary" id="btnCopyCred">Copiar código</button>
+            <button type="button" class="tw-btn tw-btn-secondary" id="btnDownloadJson">Descargar JSON</button>
+            <button type="button" class="tw-btn tw-btn-secondary" id="btnDownloadTxt">Descargar TXT</button>
+          </div>
+          <p class="tw-feedback" id="credFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tw-footer tw-container">
+    <p>Eco Tactical Wild — Promlandchile S.P.A. | Santiago, Región Metropolitana, Chile</p>
+  </footer>
+
+  <script type="module" src="js/beneficios.js"></script>
+</body>
+</html>
